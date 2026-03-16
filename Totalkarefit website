@@ -1,0 +1,251 @@
+Totalkarefit Website Code
+
+import React, { useState } from "react";
+
+import { Card, CardContent } from "@/components/ui/card";
+
+import { Button } from "@/components/ui/button";
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+import { Input } from "@/components/ui/input";
+
+import { ShoppingCart, Calendar, Dumbbell, Play, CheckCircle, MessageCircle, BarChart2, LogIn, LogOut } from "lucide-react";
+
+import {
+
+ LineChart,
+
+ Line,
+
+ XAxis,
+
+ YAxis,
+
+ CartesianGrid,
+
+ Tooltip,
+
+ Legend,
+
+ ResponsiveContainer
+
+} from "recharts";
+
+ 
+
+export default function EliteKareAthletics() {
+
+ const [loggedIn, setLoggedIn] = useState(false);
+
+ 
+
+ const handleLogin = () => setLoggedIn(true);
+
+ const handleLogout = () => setLoggedIn(false);
+
+ 
+
+ const progressData = [
+
+   { date: "Week 1", weight: 180, bodyFat: 32, performance: 80 },
+
+   { date: "Week 2", weight: 178, bodyFat: 31.5, performance: 85 },
+
+   { date: "Week 3", weight: 175, bodyFat: 30.8, performance: 90 },
+
+   { date: "Week 4", weight: 172, bodyFat: 30, performance: 95 },
+
+   { date: "Week 5", weight: 170, bodyFat: 29.2, performance: 100 }
+
+ ];
+
+ 
+
+ return (
+
+   <div className="min-h-screen bg-gray-100 p-4 md:p-8">
+
+     <header className="text-center mb-8">
+
+       <h1 className="text-4xl font-bold text-gray-800">Elite Kare Athletics</h1>
+
+       <p className="text-gray-600">Empowering Your Fitness Journey</p>
+
+       <div className="mt-4">
+
+         {!loggedIn ? (
+
+           <Button onClick={handleLogin}><LogIn className="mr-2" />Login</Button>
+
+         ) : (
+
+           <Button onClick={handleLogout} variant="outline"><LogOut className="mr-2" />Logout</Button>
+
+         )}
+
+       </div>
+
+     </header>
+
+ 
+
+     {loggedIn && (
+
+       <Tabs defaultValue="dashboard" className="w-full max-w-6xl mx-auto">
+
+         <TabsList className="grid grid-cols-9 gap-2 mb-4">
+
+           <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+
+           <TabsTrigger value="meal">Meal Plan</TabsTrigger>
+
+           <TabsTrigger value="videos">Workouts</TabsTrigger>
+
+           <TabsTrigger value="booking">Booking</TabsTrigger>
+
+           <TabsTrigger value="store">Store</TabsTrigger>
+
+           <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
+
+           <TabsTrigger value="analytics">Progress</TabsTrigger>
+
+           <TabsTrigger value="chat">Trainer Chat</TabsTrigger>
+
+           <TabsTrigger value="billing">Billing</TabsTrigger>
+
+         </TabsList>
+
+ 
+
+         <!-- ... other tabs content ... -->
+
+ 
+
+         <TabsContent value="analytics">
+
+           <Card className="mb-4">
+
+             <CardContent className="p-4">
+
+               <h2 className="text-xl font-semibold mb-4">Progress Charts</h2>
+
+               <div className="grid gap-8">
+
+                 <div>
+
+                   <h3 className="text-lg font-semibold mb-2">Weight</h3>
+
+                   <ResponsiveContainer width="100%" height={250}>
+
+                     <LineChart data={progressData}>
+
+                       <CartesianGrid strokeDasharray="3 3" />
+
+                       <XAxis dataKey="date" />
+
+                       <YAxis />
+
+                       <Tooltip />
+
+                       <Legend />
+
+                       <Line type="monotone" dataKey="weight" stroke="#8884d8" strokeWidth={2} />
+
+                     </LineChart>
+
+                   </ResponsiveContainer>
+
+                 </div>
+
+                 <div>
+
+                   <h3 className="text-lg font-semibold mb-2">Body Fat %</h3>
+
+                   <ResponsiveContainer width="100%" height={250}>
+
+                     <LineChart data={progressData}>
+
+                       <CartesianGrid strokeDasharray="3 3" />
+
+                       <XAxis dataKey="date" />
+
+                       <YAxis />
+
+                       <Tooltip />
+
+                       <Legend />
+
+                       <Line type="monotone" dataKey="bodyFat" stroke="#82ca9d" strokeWidth={2} />
+
+                     </LineChart>
+
+                   </ResponsiveContainer>
+
+                 </div>
+
+                 <div>
+
+                   <h3 className="text-lg font-semibold mb-2">Workout Performance</h3>
+
+                   <ResponsiveContainer width="100%" height={250}>
+
+                     <LineChart data={progressData}>
+
+                       <CartesianGrid strokeDasharray="3 3" />
+
+                       <XAxis dataKey="date" />
+
+                       <YAxis />
+
+                       <Tooltip />
+
+                       <Legend />
+
+                       <Line type="monotone" dataKey="performance" stroke="#ffc658" strokeWidth={2} />
+
+                     </LineChart>
+
+                   </ResponsiveContainer>
+
+                 </div>
+
+               </div>
+
+             </CardContent>
+
+           </Card>
+
+         </TabsContent>
+
+ 
+
+         <!-- ... other tabs content ... -->
+
+       </Tabs>
+
+     )}
+
+ 
+
+     {!loggedIn && (
+
+       <div className="text-center text-gray-600">Please log in to access full features.</div>
+
+     )}
+
+ 
+
+     <footer className="text-center mt-8 text-sm text-gray-500">
+
+       &copy; {new Date().getFullYear()} Elite Kare Athletics. All rights reserved.
+
+     </footer>
+
+   </div>
+
+ );
+
+}
+
+
